@@ -1,0 +1,18 @@
+name = "strictCheck"
+version = "1.0.0"
+defaultTargets = ["StrictProof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "ProofMachine"
+globs = ["ProofMachine", "Proof.Machine"]
+precompileModules = true
+
+[[lean_lib]]
+name = "StrictProof"
+globs = ["Proof.Finite", "Proof.Number", "Proof.Series", "Proof.Main"]
+

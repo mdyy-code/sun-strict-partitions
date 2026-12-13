@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=27mm,bottom=27mm,headheight=14pt,headsep=11pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{24,57,85}
+\definecolor{quiet}{RGB}{72,86,99}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={On a strict partition conjecture of Sun},
+  pdfsubject={Distinct parts, totients and twin primes}]{hyperref}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@note{%
+  \def\@oddhead{\small\color{quiet}\itshape Sun's strict partition conjecture\hfil
+    \normalfont\small\color{quiet}13 December 2026}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\color{quiet}\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\result}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\finish}{\unskip\nobreak\hfill\penalty50\hskip1em\hbox{}\nobreak\hfill$\square$\par}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A counterexample to Sun's conjecture\\[3pt]
+on strict partitions and totients\par}
+\medskip
+{\small\color{quiet} Research preprint \quad$\cdot$\quad 13 December 2026}
+\end{center}
+\begin{abstract}
+Sun asked whether each integer $n>75$ other than $391$ is a sum $k+m$
+of positive integers for which $t=\varphi(k)+\varphi(m)/2$ lies between
+twin primes and the number of strict partitions of $t$ plus one is prime.
+We show that the smallest further exception is $150\,485$. There are
+exactly $561$ counterexamples through $250\,000$. A direct certificate for
+the first counterexample consists of $934$ failed base-two Fermat tests.
+A second computation checks all reported failures using a different
+partition recurrence.
+\end{abstract}
+
+\heading{The question}
+
+Let $q(t)$ denote the number of partitions of $t$ into distinct positive
+parts, with $q(0)=1$. Write $\varphi$ for Euler's totient function. In
+comment~(iii) of OEIS A234567 \cite{Sun}, Zhi-Wei Sun conjectured that every
+integer $n>75$ except $391$ has an ordered decomposition $n=k+m$ into
+positive integers such that, for
+\[
+ t=\varphi(k)+\frac{\varphi(m)}{2},
+\]
+all three of $t-1$, $t+1$ and $q(t)+1$ are prime.
+
+The entry is dated 28 December 2013. Comment~(iii) is present in the
+\href{https://github.com/oeis/oeisdata/blob/1ebf49cffb4038214cb8afb0d86c310c9aad7dcb/seq/A234/A234567.seq}{February 2023 snapshot}
+and in the version used here. The main sequence definition and Sun's
+Conjecture~4.3(ii) in \cite{Problems} concern the unrestricted partition
+function. They are unaffected by our result.
+
+\result{Theorem (computer-assisted).}
+The smallest counterexample to comment~(iii) is $n=150\,485$.
+The range $76\le n\le250\,000$ contains exactly $561$ counterexamples,
+after excluding $391$ as required. The first five are
+\[
+ 150\,485,\quad151\,705,\quad157\,345,\quad158\,995,\quad161\,123.
+\]
+
+\result{Proof strategy.}
+The disproof at $150\,485$ requires only trial division, an exact recurrence
+and modular exponentiation. To prove minimality, we classify all possible
+values of $t$ through the search limit and verify the positive instances by
+certified primality tests. An independent computation proves failure for
+all reported exceptions without requiring the positive tests.
+
+\newpage
+\heading{The individual counterexample}
+
+Every ordered decomposition occurs once by letting $1\le k<n$ and
+setting $m=n-k$. For $m=1,2$ we have $\varphi(m)=1$, so $t$ is nonintegral.
+For $m\ge3$ the totient is even by pairing the reduced residues under
+negation. In this case $t<n$, since $\varphi(k)\le k$ and $\varphi(m)/2<m$.
+
+Compute the totients in increasing order using
+$\sum_{d\mid m}\varphi(d)=m$. Test $t-1$ and then $t+1$ by trial division
+up to their respective integer square roots. For $n=150\,485$ we obtain
+the following disjoint counts.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lr@{}}
+\hline
+\textbf{Outcome} & \textbf{Ordered pairs}\\ \hline
+$t$ nonintegral & $2$\\
+$t$ integral, $t-1$ fails & $120\,643$\\
+$t-1$ prime, $t+1$ fails & $24\,857$\\
+Both $t-1$ and $t+1$ prime & $4\,982$\\ \hline
+Total & $150\,484$\\ \hline
+\end{tabular}
+\end{center}
+
+The last group has $934$ distinct values of $t$, ranging from $19\,080$ to
+$149\,712$. For each, the accompanying \code{Fermat.csv} supplies $t$, its
+multiplicity in this group, $v=q(t)+1$ and the least nonnegative residue
+of $2^{v-1}$ modulo $v$. All $934$ values satisfy
+\[
+ v>3,\qquad 2^{v-1}\not\equiv 1\pmod v .
+\]
+By Fermat's little theorem, all these candidates are composite.
+This proves that $150\,485$ is a counterexample.
+
+\result{Computing the partition numbers.}
+Define the formal power series
+\[
+ E(x)=\prod_{i\ge1}(1-x^i),\qquad
+ Q(x)=\prod_{i\ge1}(1+x^i)=\sum_{t\ge0}q(t)x^t.
+\]
+Euler's pentagonal number theorem and the Jacobi triple product give
+\begin{align*}
+ E(x)&=\sum_{a\in\mathbb Z}(-1)^a x^{a(3a-1)/2},\\
+ \frac{E(x)}{Q(x)}
+ &=\frac{E(x)^2}{E(x^2)}
+   =\prod_{j\ge1}(1-x^{2j})(1-x^{2j-1})^2
+   =1+2\sum_{j\ge1}(-1)^j x^{j^{\scriptstyle 2}}.
+\end{align*}
+Writing $e_t=[x^t]E(x)$ and comparing coefficients yields
+\[
+ q(t)=e_t+2\sum_{1\le j\le\sqrt t}(-1)^{j+1}q(t-j^2).
+\]
+The verifier \code{check.py} uses this recurrence to recompute every
+certificate row, including its multiplicity and modular residue.
+
+\newpage
+\heading{Minimality and enumeration}
+
+The census tests every possible center $4\le t<250\,000$. Smaller positive
+$t$ cannot have two prime neighbors. Exactly $2\,588$ centers have both
+neighbors prime. For $2\,560$ of these, $q(t)+1$ fails the base-two Fermat
+test. For the other $28$ the program verifies primality of $q(t)+1$ with
+\href{https://flintlib.org/doc/fmpz/fmpz_is_prime.html}{FLINT's \code{fmpz\_is\_prime}}
+through \href{https://github.com/flintlib/python-flint/blob/0.9.0/src/flint/types/fmpz.pyx}{the Python interface}.
+The largest prime so certified has $385$ decimal digits.
+The complete list of successful centers is
+\[
+\begin{aligned}
+&4,6,18,42,72,102,270,282,312,618,1032,1062,1320,1950,\\
+&2082,3528,7350,7488,10332,15138,17388,21600,40038,44700,\\
+&134922,156258,187908,243708.
+\end{aligned}
+\]
+
+For each $1\le k<250\,000$ store $k$ in a list indexed by $\varphi(k)$.
+For every $3\le m<250\,000$ and every successful center $t$, mark each
+$k+m\le250\,000$ with $k$ in the list indexed by $t-\varphi(m)/2$.
+Skip nonpositive indices. Every marked number has a valid witness,
+and every valid witness is processed. The unmarked numbers in
+\code{Exceptions.txt} for $n\ge76$ consist of $391$ and $561$ further values.
+The least of the latter is $150\,485$. This proves the theorem.\finish
+
+\heading{Independent check and reproduction}
+
+A second program uses $Q(x)E(x)=E(x^2)$ and Euler's pentagonal formula
+to generate the strict partition numbers. It computes totients by the
+product over prime divisors, using the sieve of Eratosthenes. It retains
+every twin-prime center whose final candidate passes the base-two Fermat
+test, even if that candidate could be a pseudoprime. This gives a superset
+of the admissible centers. None of the $120\,004\,004$ ordered pairs for
+the $562$ listed inputs hits this superset. Thus the failures can be checked
+without any large-integer primality proof.
+
+Run the following commands in the source directory with Python~3.10
+or later and PowerShell~7. The first line checks the individual counterexample,
+the second checks the failures, and the last two reproduce the census.
+\begin{quote}\small\ttfamily
+python check.py\\
+pwsh -NoProfile -File StrictRecheck.ps1\\
+python -m pip install python-flint==0.9.0\\
+python census.py
+\end{quote}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Sun} Z.-W. Sun, \href{https://oeis.org/A234567}{OEIS A234567},
+comment (iii). \href{https://github.com/oeis/oeisdata/blob/5d3c6f683f5e0f2876df39773b7e49710c4f5f80/seq/A234/A234567.seq}{Archived version, 20 November 2025}.
+\bibitem{Problems} Z.-W. Sun, \emph{Problems on combinatorial properties of primes},
+\href{https://arxiv.org/pdf/1402.6641\#page=16}{arXiv:1402.6641v12, p.~16}.
+\end{thebibliography}
+\noindent\textbf{Provenance.} OpenAI ChatGPT/Codex contributed substantially to
+problem selection, reasoning, computation, verification and writing.
+This note has not undergone independent peer review. No priority claim is made.
+\endgroup
+\end{document}
